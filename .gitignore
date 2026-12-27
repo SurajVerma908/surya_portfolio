@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/src/database/*.db
+backend/src/database/*.db-shm
+backend/src/database/*.db-wal
+backend/uploads/*
+!backend/uploads/.gitkeep
