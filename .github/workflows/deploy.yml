@@ -19,7 +19,8 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         env:
-          VITE_SITE_URL: https://YOUR-DOMAIN.com
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: |
           npm ci
           npm run build
@@ -31,3 +32,4 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./frontend/dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR }}
