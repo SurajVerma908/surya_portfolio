@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "../api";
+import api, { API_ORIGIN } from "../api";
 import "./ProfileManager.css";
-
-const API_URL = "http://localhost:5000";
 
 const mediaUrl = (file) => {
   if (!file) return "";
@@ -12,7 +10,7 @@ const mediaUrl = (file) => {
     return file;
   }
 
-  return `${API_URL}${file}`;
+  return `${API_ORIGIN}${file}`;
 };
 
 
