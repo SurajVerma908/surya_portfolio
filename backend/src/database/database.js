@@ -1,11 +1,46 @@
-const Database = require("better-sqlite3");
+const { DatabaseSync } = require("node:sqlite");
 const path = require("path");
 
 const dbPath = path.join(__dirname, "portfolio.db");
+const db = new DatabaseSync(dbPath, { readBigInts: false });
+db.exec("PRAGMA journal_mode = WAL");
 
-const db = new Database(dbPath);
+const nativePrepare = db.prepare.bind(db);
+db.prepare = (sql) => {
+  const statement = nativePrepare(sql);
+  const normalizeParams = (params) => params.map((value) => value === undefined ? null : value);
+  return {
+    get(...params) {
+      return statement.get(...normalizeParams(params));
+    },
+    all(...params) {
+      return statement.all(...normalizeParams(params));
+    },
+    run(...params) {
+      return statement.run(...normalizeParams(params));
+    },
+  };
+};
 
-db.pragma("journal_mode = WAL");
+let transactionDepth = 0;
+let transactionSequence = 0;
+db.transaction = (callback) => (...args) => {
+  const isOuterTransaction = transactionDepth === 0;
+  const savepoint = `portfolio_tx_${transactionSequence++}`;
+  db.exec(isOuterTransaction ? "BEGIN" : `SAVEPOINT ${savepoint}`);
+  transactionDepth += 1;
+  try {
+    const result = callback(...args);
+    transactionDepth -= 1;
+    db.exec(isOuterTransaction ? "COMMIT" : `RELEASE SAVEPOINT ${savepoint}`);
+    return result;
+  } catch (error) {
+    transactionDepth -= 1;
+    db.exec(isOuterTransaction ? "ROLLBACK" : `ROLLBACK TO SAVEPOINT ${savepoint}`);
+    if (!isOuterTransaction) db.exec(`RELEASE SAVEPOINT ${savepoint}`);
+    throw error;
+  }
+};
 
 /* =====================================================
    DATABASE TABLES

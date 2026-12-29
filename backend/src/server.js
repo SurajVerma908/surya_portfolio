@@ -4,9 +4,6 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 
-
-require("./database/database");
-
 const authRoutes = require("./routes/auth");
 const profileRoutes = require("./routes/profile");
 const projectRoutes = require("./routes/projects");
