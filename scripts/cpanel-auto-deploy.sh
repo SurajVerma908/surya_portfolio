@@ -46,7 +46,7 @@ fi
 set +u
 source "$NODE_ENV_ACTIVATE"
 set -u
-node_bin=$(readlink -f "$(command -v node)")
+node_bin=$(node -p 'process.execPath')
 npm_cli="$(dirname "$node_bin")/npm"
 if [[ ! -x "$npm_cli" ]]; then
   printf 'npm CLI was not found beside the active Node binary: %s\n' "$npm_cli" >&2
