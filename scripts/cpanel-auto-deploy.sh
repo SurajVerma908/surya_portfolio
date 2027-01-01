@@ -71,7 +71,7 @@ if [[ ! -x "$SOURCE_ROOT/frontend/node_modules/.bin/vite" ]]; then
 fi
 
 (cd "$SOURCE_ROOT/frontend" &&
-  VITE_SITE_URL=https://www.jayabageshwarischool.site "$npm_cli" run build)
+  RAYON_NUM_THREADS=1 VITE_SITE_URL=https://www.jayabageshwarischool.site "$npm_cli" run build)
 if [[ ! -s "$SOURCE_ROOT/frontend/dist/index.html" ]]; then
   printf 'Frontend build did not produce frontend/dist/index.html.\n' >&2
   exit 1
