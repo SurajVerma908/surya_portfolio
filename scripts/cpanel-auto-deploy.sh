@@ -43,7 +43,9 @@ if [[ ! -f "$NODE_ENV_ACTIVATE" ]]; then
   printf 'Node environment activation script not found: %s\n' "$NODE_ENV_ACTIVATE" >&2
   exit 1
 fi
+set +u
 source "$NODE_ENV_ACTIVATE"
+set -u
 if ! command -v npm >/dev/null 2>&1; then
   printf 'npm was not found after activating the cPanel Node environment.\n' >&2
   exit 1
