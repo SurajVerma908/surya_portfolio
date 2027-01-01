@@ -58,7 +58,7 @@ frontend_fingerprint=$(
 if [[ ! -d "$SOURCE_ROOT/frontend/node_modules" ]] ||
   [[ ! -f "$STATE_ROOT/frontend-dependencies" ]] ||
   [[ "$(<"$STATE_ROOT/frontend-dependencies")" != "$frontend_fingerprint" ]]; then
-  (cd "$SOURCE_ROOT/frontend" && npm ci --no-audit --no-fund)
+  (cd "$SOURCE_ROOT/frontend" && npm ci --include=dev --no-audit --no-fund)
   printf '%s\n' "$frontend_fingerprint" > "$STATE_ROOT/frontend-dependencies.tmp"
   mv "$STATE_ROOT/frontend-dependencies.tmp" "$STATE_ROOT/frontend-dependencies"
 fi
