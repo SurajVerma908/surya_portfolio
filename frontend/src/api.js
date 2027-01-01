@@ -1,7 +1,10 @@
 import axios from "axios";
+import { Capacitor } from "@capacitor/core";
 
 const runtimeApiUrl = window.PORTFOLIO_CONFIG?.apiUrl;
-const defaultApiUrl = import.meta.env.PROD ? window.location.origin : "http://localhost:5000";
+const defaultApiUrl = Capacitor.isNativePlatform()
+  ? "https://www.jayabageshwarischool.site"
+  : import.meta.env.PROD ? window.location.origin : "http://localhost:5000";
 
 export const API_ORIGIN = (runtimeApiUrl || import.meta.env.VITE_API_URL || defaultApiUrl).replace(/\/$/, "");
 

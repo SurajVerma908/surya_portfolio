@@ -1,0 +1,8 @@
+{
+  "appId": "site.jayabageshwarischool.portfolio",
+  "appName": "Surya Portfolio",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#081523"
+  }
+}

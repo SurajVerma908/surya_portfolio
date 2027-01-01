@@ -95,6 +95,7 @@ router.get("/", (req, res) => {
     const settings = {};
 
     rows.forEach((row) => {
+      if (row.key === "page_content") return;
       if (row.key === "hero_slides") {
         try {
           settings.hero_slides = JSON.parse(row.value || "[]");

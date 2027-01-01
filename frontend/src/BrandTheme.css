@@ -46,6 +46,14 @@ select:focus-visible {
 }
 
 .home-page .home-hero { padding-top: 67px; }
+.home-slider-controls { position: absolute; z-index: 4; right: max(28px, calc((100vw - 1120px) / 2)); bottom: 28px; display: flex; align-items: center; gap: 12px; }
+.home-slider-controls > button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(220,239,230,.24); border-radius: 50%; background: rgba(8,17,27,.56); color: #e5f1eb; font-size: 22px; cursor: pointer; }
+.home-slider-controls > div { display: flex; align-items: center; gap: 7px; }
+.home-slider-controls > div button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: #61736e; cursor: pointer; transition: width .2s ease, background .2s ease; }
+.home-slider-controls > div button.active { width: 24px; background: #8cebd0; }
+.home-slider-controls button:focus-visible { outline: 2px solid #8cebd0; outline-offset: 3px; }
+@media (max-width: 780px) { .home-slider-controls { right: 22px; bottom: 20px; } }
+.home-page .home-hero { padding-bottom: 104px; }
 .cinematic-home .cinematic-hero { padding-top: 52px; }
 .showcase-home .showcase-hero { padding-top: 52px; }
 .minimal-home .minimal-intro { padding-top: 57px; }
@@ -94,8 +102,8 @@ select:focus-visible {
   color: #092018;
 }
 
-.menu-toggle { border-color: rgba(85, 214, 177, .4); }
-.menu-toggle span { background: #eaf0f6; }
+.menu-toggle { border-color: rgba(85, 214, 177, .4); color: #eaf0f6; }
+.menu-toggle svg { stroke: currentColor; }
 .mobile-navigation { background: rgba(11, 20, 34, .98); }
 .mobile-link { color: #c8d2de; }
 .mobile-link:hover,
@@ -112,6 +120,8 @@ select:focus-visible {
 .footer-column p { color: #b6c2d0; }
 .footer-column a:hover { color: #8cebd0; }
 .footer-bottom { color: #a4b1c1; }
+.footer-app-download { color: #8cebd0; font-weight: 700; text-decoration: none; }
+.footer-app-download:hover { text-decoration: underline; }
 
 /* Dark editorial layouts use bright, consistent text and teal accents. */
 .home-page,

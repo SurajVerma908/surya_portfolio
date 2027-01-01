@@ -1,0 +1,6 @@
+.custom-page-content article { color: #334258; font-size: 17px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+.custom-page-content article img { display: block; max-width: 100%; height: auto; margin: 20px auto; border-radius: 12px; }
+.custom-page-content article figure { margin: 24px 0; }
+.custom-page-content article figcaption { color: #657287; font-size: 14px; text-align: center; }
+.custom-page-content article a { color: #087f70; text-decoration: underline; }
+.custom-page-content > p { color: #657287; text-align: center; }

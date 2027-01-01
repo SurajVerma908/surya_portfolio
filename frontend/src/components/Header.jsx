@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import api, { API_ORIGIN } from "../api";
+import SiteMenuLink from "./SiteMenuLink";
+import usePublicMenu from "../usePublicMenu";
 
 function mediaUrl(file) {
   if (!file) return "";
@@ -22,19 +24,8 @@ function Header() {
   const [menuHidden, setMenuHidden] = useState(false);
   const [logo, setLogo] = useState("");
   const [siteName, setSiteName] = useState("SURYA");
+  const menuItems = usePublicMenu();
   const lastScrollY = useRef(0);
-
-  const links = [
-    { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Skills", path: "/skills" },
-    { name: "Education", path: "/education" },
-    { name: "Experience", path: "/experience" },
-    { name: "Projects", path: "/projects" },
-    { name: "Library", path: "/library" },
-    { name: "Services", path: "/services" },
-    { name: "Contact", path: "/contact" },
-  ];
 
   useEffect(() => {
     async function loadSettings() {
@@ -135,18 +126,8 @@ function Header() {
 
         {/* DESKTOP NAVIGATION */}
         <nav className="desktop-navigation">
-          {links.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) =>
-                isActive
-                  ? "navigation-link active"
-                  : "navigation-link"
-              }
-            >
-              {link.name}
-            </NavLink>
+          {menuItems.map((item) => (
+            <SiteMenuLink key={item.id} item={item} className="navigation-link" activeClassName="active" />
           ))}
         </nav>
 
@@ -167,11 +148,13 @@ function Header() {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
-          aria-label="Toggle navigation"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            {menuOpen
+              ? <path d="M6 6l12 12M18 6L6 18" />
+              : <path d="M3 6h18M3 12h18M3 18h18" />}
+          </svg>
         </button>
       </div>
 
@@ -194,9 +177,9 @@ function Header() {
               height: 0,
             }}
           >
-            {links.map((link, index) => (
+            {menuItems.map((item, index) => (
               <motion.div
-                key={link.path}
+                key={item.id}
                 initial={{
                   opacity: 0,
                   x: -30,
@@ -209,17 +192,13 @@ function Header() {
                   delay: index * 0.05,
                 }}
               >
-                <NavLink
-                  to={link.path}
+                <SiteMenuLink
+                  item={item}
                   onClick={closeMenu}
-                  className={({ isActive }) =>
-                    isActive
-                      ? "mobile-link active"
-                      : "mobile-link"
-                  }
+                  className="mobile-link"
+                  activeClassName="active"
                 >
-                  {link.name}
-                </NavLink>
+                </SiteMenuLink>
               </motion.div>
             ))}
 

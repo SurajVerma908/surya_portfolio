@@ -29,6 +29,11 @@ const SettingsManager = lazy(() => import("./admin/SettingsManager"));
 const AccountSettings = lazy(() => import("./admin/AccountSettings"));
 const LibraryManager = lazy(() => import("./admin/LibraryManager"));
 const LibraryPage = lazy(() => import("./pages/LibraryPage"));
+const GalleryPage = lazy(() => import("./pages/GalleryPage"));
+const GalleryManager = lazy(() => import("./admin/GalleryManager"));
+const CustomPage = lazy(() => import("./pages/CustomPage"));
+const PagesMenuManager = lazy(() => import("./admin/PagesMenuManager"));
+const PageContentManager = lazy(() => import("./admin/PageContentManager"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 class RouteErrorBoundary extends Component {
@@ -65,6 +70,8 @@ function AnimatedRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/library" element={<LibraryPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/pages/:slug" element={<CustomPage />} />
         
         {/* Admin */}
         <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
@@ -115,8 +122,11 @@ function AnimatedRoutes() {
         <Route path="/admin/social-links" element={<ProtectedRoute><CollectionManager collection="social-links" /></ProtectedRoute>} />
         <Route path="/admin/messages" element={<ProtectedRoute><MessagesManager /></ProtectedRoute>} />
         <Route path="/admin/settings" element={<ProtectedRoute><SettingsManager /></ProtectedRoute>} />
+        <Route path="/admin/pages-menu" element={<ProtectedRoute><PagesMenuManager /></ProtectedRoute>} />
+        <Route path="/admin/page-content" element={<ProtectedRoute><PageContentManager /></ProtectedRoute>} />
         <Route path="/admin/account" element={<ProtectedRoute><AccountSettings /></ProtectedRoute>} />
         <Route path="/admin/library" element={<ProtectedRoute><LibraryManager /></ProtectedRoute>} />
+        <Route path="/admin/gallery" element={<ProtectedRoute><GalleryManager /></ProtectedRoute>} />
 
         {/* Public portfolio sections */}
         <Route path="/skills" element={<PortfolioPage section="skills" />} />

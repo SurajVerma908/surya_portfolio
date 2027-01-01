@@ -1,17 +1,10 @@
 import { NavLink } from "react-router-dom";
 import { motion } from "framer-motion";
+import SiteMenuLink from "./SiteMenuLink";
+import usePublicMenu from "../usePublicMenu";
 
 function PortfolioNavbar() {
-  const links = [
-    { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Skills", path: "/skills" },
-    { name: "Education", path: "/education" },
-    { name: "Experience", path: "/experience" },
-    { name: "Projects", path: "/projects" },
-    { name: "Services", path: "/services" },
-    { name: "Contact", path: "/contact" },
-  ];
+  const menuItems = usePublicMenu();
 
   return (
     <motion.header
@@ -27,17 +20,7 @@ function PortfolioNavbar() {
         </NavLink>
 
         <nav>
-          {links.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) =>
-                isActive ? "active" : ""
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
+          {menuItems.map((item) => <SiteMenuLink key={item.id} item={item} activeClassName="active" />)}
         </nav>
 
         <NavLink

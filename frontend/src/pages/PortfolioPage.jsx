@@ -4,6 +4,9 @@ import { motion } from "framer-motion";
 import api, { API_ORIGIN } from "../api";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import EditableContentSections from "../components/EditableContentSections";
+import usePageContent from "../usePageContent";
+import { getPageAppearanceStyle } from "../pageContent";
 import "./PortfolioPage.css";
 import "../BrandTheme.css";
 
@@ -126,6 +129,7 @@ function TimelineCard({ item, section }) {
 
 function PortfolioPage({ section }) {
   const content = pageContent[section] || pageContent.projects;
+  const editablePage = usePageContent(content.key);
   const [portfolio, setPortfolio] = useState({});
   const [loading, setLoading] = useState(section !== "contact");
   const [loadError, setLoadError] = useState("");
@@ -171,19 +175,19 @@ function PortfolioPage({ section }) {
   }
 
   return (
-    <div className="portfolio-public-page">
+    <div className="portfolio-public-page" style={getPageAppearanceStyle(editablePage.appearance)}>
       <Header />
       <main>
-        <section className="public-page-hero">
+        {editablePage.visibility?.hero !== false ? <section className="public-page-hero">
           <div className="public-page-hero-grid" aria-hidden="true" />
           <div className="public-page-hero-content">
-            <span>{content.eyebrow}</span>
-            <h1>{content.title}</h1>
-            <p>{content.intro}</p>
+            <span>{editablePage.eyebrow || content.eyebrow}</span>
+            <h1>{editablePage.title || content.title}</h1>
+            <p>{editablePage.intro || content.intro}</p>
           </div>
-        </section>
+        </section> : null}
 
-        <section className="public-page-content">
+        {editablePage.visibility?.content !== false ? <section className="public-page-content">
           {section === "contact" ? (
             <div className="contact-page-grid">
               <div className="contact-page-intro">
@@ -237,7 +241,8 @@ function PortfolioPage({ section }) {
           ) : (
             <div className="public-service-grid">{entries.map((service, index) => <motion.article className="public-service-card" key={service.id || service.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }}><span className="service-number">{String(index + 1).padStart(2, "0")}</span><h2>{service.title}</h2><p>{service.description}</p></motion.article>)}</div>
           )}
-        </section>
+        </section> : null}
+        <EditableContentSections sections={editablePage.sections} appearance={editablePage.appearance} />
       </main>
       <Footer />
     </div>

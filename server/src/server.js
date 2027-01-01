@@ -14,7 +14,10 @@ const analyticsRoutes = require("./routes/analytics");
 const skillsRoutes = require("./routes/skills");
 const portfolioRoutes = require("./routes/portfolio");
 const settingsRoutes = require("./routes/settings");
+const siteContentRoutes = require("./routes/siteContent");
+const pageContentRoutes = require("./routes/pageContent");
 const libraryRoutes = require("./routes/library");
+const galleryRoutes = require("./routes/gallery");
 const { createCollectionRouter } = require("./routes/collections");
 const rateLimit = require("./middleware/rateLimit");
 
@@ -33,6 +36,7 @@ const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5174";
 
 const allowedOrigins = new Set([
   ...CLIENT_URL.split(",").map((origin) => origin.trim()).filter(Boolean),
+  "https://localhost",
   "http://localhost:5173",
   "http://localhost:5174",
   "http://localhost:5175",
@@ -139,7 +143,10 @@ app.use("/api/skills", skillsRoutes);
 app.use("/api/portfolio", portfolioRoutes);
 
 app.use("/api/settings", settingsRoutes);
+app.use("/api/site-content", siteContentRoutes);
+app.use("/api/page-content", pageContentRoutes);
 app.use("/api/library", libraryRoutes);
+app.use("/api/gallery", galleryRoutes);
 app.use("/api/education", createCollectionRouter("education"));
 app.use("/api/experience", createCollectionRouter("experience"));
 app.use("/api/services", createCollectionRouter("services"));

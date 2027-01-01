@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
+import SiteMenuLink from "./SiteMenuLink";
+import usePublicMenu from "../usePublicMenu";
 
 function Footer() {
   const year = new Date().getFullYear();
+  const menuItems = usePublicMenu();
 
   return (
     <footer className="portfolio-footer">
@@ -23,12 +26,7 @@ function Footer() {
         <div className="footer-column">
           <h3>Quick Links</h3>
 
-          <Link to="/about">About</Link>
-          <Link to="/skills">Skills</Link>
-          <Link to="/projects">Projects</Link>
-          <Link to="/library">File Library</Link>
-          <Link to="/services">Services</Link>
-          <Link to="/contact">Contact</Link>
+          {menuItems.map((item) => <SiteMenuLink key={item.id} item={item} />)}
         </div>
 
         {/* Contact */}
@@ -43,6 +41,7 @@ function Footer() {
 
       {/* Bottom */}
       <div className="footer-bottom">
+        <a className="footer-app-download" href="https://github.com/SurajVerma908/surya_portfolio/releases/download/android-latest/surya-portfolio.apk">Download Android app</a>
         <p>
           © {year} Surya Dev Prasad Kurmi. All Rights Reserved.
         </p>

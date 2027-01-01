@@ -134,6 +134,10 @@ function Dashboard() {
             📚 File Library
           </button>
 
+          <button onClick={() => navigate("/admin/gallery")}>
+            🖼️ Photo & Video Gallery
+          </button>
+
           <button onClick={() => navigate("/admin/services")}>
             ⚙️ Services
           </button>
@@ -150,6 +154,14 @@ function Dashboard() {
 
           <button onClick={() => navigate("/admin/settings")}>
             ⚙️ Settings
+          </button>
+
+          <button onClick={() => navigate("/admin/pages-menu")}>
+            🧭 Pages & Menu
+          </button>
+
+          <button onClick={() => navigate("/admin/page-content")}>
+            ✏️ Page Content
           </button>
 
           <button onClick={() => navigate("/admin/account")}>
@@ -347,6 +359,24 @@ function Dashboard() {
                   <span>📚</span>
                   <strong>Manage file library</strong>
                   <small>Upload notes, documents, and photos for visitors</small>
+                </button>
+
+                <button onClick={() => navigate("/admin/gallery")}>
+                  <span>🖼️</span>
+                  <strong>Manage photo & video gallery</strong>
+                  <small>Create albums and publish photos or videos</small>
+                </button>
+
+                <button onClick={() => navigate("/admin/pages-menu")}>
+                  <span>🧭</span>
+                  <strong>Manage pages & menu</strong>
+                  <small>Add or remove public pages and navigation links</small>
+                </button>
+
+                <button onClick={() => navigate("/admin/page-content")}>
+                  <span>✏️</span>
+                  <strong>Edit page sections</strong>
+                  <small>Update headings, linked content, and section visibility</small>
                 </button>
 
                 <button

@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import api, { API_ORIGIN } from "../api";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import EditableContentSections from "../components/EditableContentSections";
+import usePageContent from "../usePageContent";
+import { getPageAppearanceStyle } from "../pageContent";
 import "./LibraryPage.css";
 
 const ALL_LEVELS = "";
@@ -95,6 +98,7 @@ function FileReader({ file, onClose }) {
 }
 
 export default function LibraryPage() {
+  const pageContent = usePageContent("library");
   const [files, setFiles] = useState([]);
   const [selectedLevel, setSelectedLevel] = useState(ALL_LEVELS);
   const [selectedClass, setSelectedClass] = useState(ALL_CLASSES);
@@ -137,18 +141,18 @@ export default function LibraryPage() {
   }
 
   return (
-    <div className="portfolio-public-page library-public-page">
+    <div className="portfolio-public-page library-public-page" style={getPageAppearanceStyle(pageContent.appearance)}>
       <Header />
       <main>
-        <section className="public-page-hero library-page-hero">
+        {pageContent.visibility?.hero !== false ? <section className="public-page-hero library-page-hero">
           <div className="public-page-hero-grid" aria-hidden="true" />
           <div className="public-page-hero-content">
-            <span>SHARED NOTES & FILES</span>
-            <h1>Resource Library</h1>
-            <p>Browse resources by class, subject, and material type. Open a file here to read it without leaving the page.</p>
+            <span>{pageContent.eyebrow || "SHARED NOTES & FILES"}</span>
+            <h1>{pageContent.title || "Resource Library"}</h1>
+            <p>{pageContent.intro || "Browse resources by class, subject, and material type. Open a file here to read it without leaving the page."}</p>
           </div>
-        </section>
-        <section className="library-public-content">
+        </section> : null}
+        {pageContent.visibility?.content !== false ? <section className="library-public-content">
           {files.length > 0 ? <div className="library-branch-filters" aria-label="Browse library branches">
             <label>Academic level
               <select value={selectedLevel} onChange={(event) => { setSelectedLevel(event.target.value); setSelectedClass(ALL_CLASSES); setSelectedSubject(ALL_SUBJECTS); setSelectedType(ALL_TYPES); }}>
@@ -197,7 +201,8 @@ export default function LibraryPage() {
           ) : files.length ? (
             <div className="library-public-empty"><span aria-hidden="true">✳</span><h2>No files in this branch</h2><p>Choose another class, subject, or material type to browse the library.</p><button type="button" onClick={resetBranches}>Show all files</button></div>
           ) : <div className="library-public-empty"><span aria-hidden="true">✳</span><h2>No files shared yet</h2><p>Notes, documents, and photos will show up here when they are published.</p></div>}
-        </section>
+        </section> : null}
+        <EditableContentSections sections={pageContent.sections} appearance={pageContent.appearance} />
       </main>
       <Footer />
       {selectedFile ? <FileReader file={selectedFile} onClose={() => setSelectedFile(null)} /> : null}

@@ -1,0 +1,334 @@
+.editable-content-sections {
+  position: relative;
+  display: grid;
+  width: min(100%, var(--editable-page-width, 100%));
+  min-height: var(--editable-page-min-height, 560px);
+  aspect-ratio: var(--editable-page-ratio, auto);
+  margin: 0 auto;
+  border: 1px solid var(--editable-page-border-color, transparent);
+}
+
+.editable-content-section {
+  padding: var(--editable-page-margin-y, clamp(42px, 7vw, 88px)) var(--editable-page-margin-x, clamp(20px, 6vw, 72px));
+  background: #f3f6f4;
+  color: #17251f;
+}
+
+.editable-content-section:nth-child(even) {
+  background: #e9efeb;
+}
+
+.editable-content-section-inner {
+  width: min(var(--editable-page-width, 1120px), 100%);
+  margin: 0 auto;
+}
+
+.editable-content-section-inner > :not(.editable-content-body) {
+  position: relative;
+  z-index: 1;
+}
+
+.editable-content-body > :not(.page-object-node),
+.editable-content-body .tiptap > :not(.page-object-node) {
+  position: relative;
+  z-index: 1;
+}
+
+.editable-content-section-inner > span {
+  display: block;
+  margin-bottom: 12px;
+  color: #28735e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.editable-content-section h2 {
+  margin: 0 0 18px;
+  color: inherit;
+  font-size: clamp(25px, 4vw, 42px);
+  line-height: 1.15;
+}
+
+.editable-content-body {
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.editable-content-body > :first-child {
+  margin-top: 0;
+}
+
+.editable-content-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 22px 0;
+  border-radius: 12px;
+}
+
+.editable-content-body img[data-position="fixed"] {
+  margin: 0;
+  max-width: 100%;
+}
+
+.page-object-node {
+  box-sizing: border-box;
+  touch-action: none;
+}
+
+.page-image-node {
+  display: block;
+  max-width: 100%;
+}
+
+.page-image-node[data-wrap="square-left"] {
+  margin: 0 18px 12px 0;
+}
+
+.page-image-node[data-wrap="square-right"] {
+  margin: 0 0 12px 18px;
+}
+
+.page-image-node[data-wrap="behind"],
+.page-image-node[data-wrap="front"] {
+  margin: 0;
+}
+
+.page-object-media {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 12px;
+}
+
+.page-object-resize-handle {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #0b806e;
+  box-shadow: 0 0 0 1px #075b4e;
+  cursor: nwse-resize;
+  touch-action: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s ease;
+}
+
+.page-object-node:hover .page-object-resize-handle,
+.page-object-node.ProseMirror-selectednode .page-object-resize-handle {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.page-object-move-handle {
+  position: absolute;
+  top: -25px;
+  left: 0;
+  width: 30px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #0b806e;
+  border-radius: 5px 5px 0 0;
+  background: #e8f4f0;
+  color: #075b4e;
+  cursor: move;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.page-object-node:hover .page-object-move-handle,
+.page-object-node.ProseMirror-selectednode .page-object-move-handle {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.page-shape {
+  display: block;
+  overflow: hidden;
+  min-width: 20px;
+  min-height: 8px;
+  background: #dcebe6;
+}
+
+.page-shape-rounded-rectangle,
+.page-shape-callout {
+  border-radius: 14px;
+}
+
+.page-shape-ellipse {
+  border-radius: 50%;
+}
+
+.page-shape-line {
+  min-height: 4px;
+  border-radius: 999px;
+}
+
+.page-shape-arrow {
+  clip-path: polygon(0 30%, 70% 30%, 70% 0, 100% 50%, 70% 100%, 70% 70%, 0 70%);
+}
+
+.page-shape-callout::after {
+  position: absolute;
+  bottom: -10px;
+  left: 22px;
+  width: 20px;
+  height: 20px;
+  background: inherit;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.page-shape-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  object-position: center;
+}
+
+.page-text-box {
+  box-sizing: border-box;
+  min-width: 80px;
+  min-height: 48px;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid #607086;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(23, 32, 51, .12);
+  overflow-wrap: anywhere;
+}
+
+.page-text-box-content {
+  width: 100%;
+  min-height: 100%;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rich-editor-alignment-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.page-shape-arrow .page-shape-fill {
+  clip-path: inherit;
+}
+
+.page-object-node.ProseMirror-selectednode {
+  outline: 2px solid #0b806e;
+  outline-offset: 3px;
+}
+
+.editable-content-body table {
+  width: 100%;
+  margin: 22px 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.editable-content-body th,
+.editable-content-body td {
+  min-width: 1em;
+  padding: 10px 12px;
+  border: 1px solid rgba(80, 105, 95, .3);
+  text-align: left;
+  vertical-align: top;
+}
+
+.editable-content-body th {
+  background: rgba(31, 98, 76, .1);
+  font-weight: 750;
+}
+
+.editable-content-body hr.page-break {
+  border: 0;
+  border-top: 1px dashed currentColor;
+  margin: 28px 0;
+}
+
+.editable-content-body blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 4px solid currentColor;
+  background: rgba(31, 98, 76, .08);
+}
+
+.editable-content-section-inner > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 22px;
+  color: #17684f;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.editable-content-section-inner > a:hover {
+  text-decoration: underline;
+}
+
+.editable-content-link-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 22px;
+  color: #17684f;
+  font-weight: 750;
+}
+
+.cinematic-home .editable-content-section,
+.developer-home .editable-content-section,
+.about-page .editable-content-section {
+  background: #101a24;
+  color: #eaf0f6;
+}
+
+.cinematic-home .editable-content-section:nth-child(even),
+.developer-home .editable-content-section:nth-child(even),
+.about-page .editable-content-section:nth-child(even) {
+  background: #162434;
+}
+
+.cinematic-home .editable-content-section-inner > span,
+.developer-home .editable-content-section-inner > span,
+.about-page .editable-content-section-inner > span {
+  color: #8cebd0;
+}
+
+.cinematic-home .editable-content-section-inner > a,
+.developer-home .editable-content-section-inner > a,
+.about-page .editable-content-section-inner > a {
+  color: #8cebd0;
+}
+
+@media print {
+  .editable-content-body hr.page-break {
+    height: 0;
+    margin: 0;
+    border: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+}
+
+@media (max-width: 600px) {
+  .editable-content-section {
+    padding: var(--editable-page-margin-y, 38px) var(--editable-page-margin-x, 20px);
+  }
+}

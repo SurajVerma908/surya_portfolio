@@ -4,6 +4,9 @@ import { Link } from "react-router-dom";
 import api, { API_ORIGIN } from "../api";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import EditableContentSections from "../components/EditableContentSections";
+import usePageContent from "../usePageContent";
+import { getPageAppearanceStyle } from "../pageContent";
 import "./About.css";
 import "../BrandTheme.css";
 
@@ -22,6 +25,7 @@ const mediaUrl = (file) => {
 };
 
 function About() {
+  const pageContent = usePageContent("about");
   const [profile, setProfile] = useState(null);
   const [socialLinks, setSocialLinks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -89,7 +93,7 @@ function About() {
   }
 
   return (
-    <div className="about-page">
+    <div className="about-page" style={getPageAppearanceStyle(pageContent.appearance)}>
 
       <Header />
 
@@ -97,7 +101,7 @@ function About() {
           ABOUT HERO
       ===================================== */}
 
-      <section className="about-hero">
+      {pageContent.visibility?.hero !== false ? <section className="about-hero">
 
         <div className="about-hero-background"></div>
 
@@ -119,7 +123,7 @@ function About() {
               duration: 0.7,
             }}
           >
-            ABOUT ME
+            {pageContent.eyebrow || "ABOUT ME"}
           </motion.span>
 
           <motion.h1
@@ -136,7 +140,7 @@ function About() {
               delay: 0.1,
             }}
           >
-            {profile?.name || "About Me"}
+            {pageContent.title || profile?.name || "About Me"}
           </motion.h1>
 
           <motion.p
@@ -153,20 +157,20 @@ function About() {
               delay: 0.25,
             }}
           >
-            {profile?.subtitle ||
+            {pageContent.intro || profile?.subtitle ||
               profile?.title ||
               "Welcome to my personal portfolio."}
           </motion.p>
 
         </div>
 
-      </section>
+      </section> : null}
 
       {/* =====================================
           MAIN ABOUT
       ===================================== */}
 
-      <section className="about-main">
+      {pageContent.visibility?.profile !== false ? <section className="about-main">
 
         <div className="about-container">
 
@@ -379,7 +383,7 @@ function About() {
 
         </div>
 
-      </section>
+      </section> : null}
 
       {/* =====================================
           SOCIAL LINKS
@@ -389,7 +393,7 @@ function About() {
         profile?.linkedin ||
         profile?.facebook ||
         profile?.instagram ||
-        socialLinks.length > 0) && (
+        socialLinks.length > 0) && pageContent.visibility?.social !== false && (
 
         <section className="social-section">
 
@@ -505,7 +509,7 @@ function About() {
           CTA
       ===================================== */}
 
-      <section className="about-cta">
+      {pageContent.visibility?.cta !== false ? <section className="about-cta">
 
         <div className="about-cta-content">
 
@@ -555,7 +559,9 @@ function About() {
 
         </div>
 
-      </section>
+      </section> : null}
+
+      <EditableContentSections sections={pageContent.sections} appearance={pageContent.appearance} />
 
       <Footer />
 

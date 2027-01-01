@@ -177,6 +177,27 @@ db.exec(`
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
 
+  CREATE TABLE IF NOT EXISTS gallery_albums (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    published INTEGER NOT NULL DEFAULT 1,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
+
+  CREATE TABLE IF NOT EXISTS gallery_media (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    album_id INTEGER NOT NULL REFERENCES gallery_albums(id) ON DELETE CASCADE,
+    caption TEXT NOT NULL DEFAULT '',
+    original_name TEXT NOT NULL,
+    stored_name TEXT NOT NULL UNIQUE,
+    mime_type TEXT NOT NULL,
+    size INTEGER NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  );
+
   CREATE TABLE IF NOT EXISTS settings (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     key TEXT UNIQUE NOT NULL,
@@ -197,6 +218,11 @@ if (!existingLibraryFileColumns.has("subject_name")) {
 }
 if (!existingLibraryFileColumns.has("academic_level")) {
   db.exec("ALTER TABLE library_files ADD COLUMN academic_level TEXT NOT NULL DEFAULT ''");
+}
+
+const galleryAlbumColumns = db.prepare("PRAGMA table_info(gallery_albums)").all();
+if (!galleryAlbumColumns.some((column) => column.name === "published")) {
+  db.exec("ALTER TABLE gallery_albums ADD COLUMN published INTEGER NOT NULL DEFAULT 1");
 }
 
 const adminColumns = db.prepare("PRAGMA table_info(admins)").all();
