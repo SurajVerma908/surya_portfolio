@@ -10,6 +10,21 @@ const pageMeta = {
   "/projects": ["Projects | Surya Dev Prasad Kurmi", "Browse software and creative projects by Surya Dev Prasad Kurmi."],
   "/services": ["Services | Surya Dev Prasad Kurmi", "Explore technology and development services from Surya Dev Prasad Kurmi."],
   "/contact": ["Contact | Surya Dev Prasad Kurmi", "Get in touch with Surya Dev Prasad Kurmi."],
+  "/library": ["Resource Library | Surya Dev Prasad Kurmi", "Browse shared notes, files, and photos by class, subject, and material type."],
+  "/admin/login": ["Admin Login | Surya Dev Prasad Kurmi", "Sign in to manage the Surya Dev Prasad Kurmi portfolio."],
+  "/admin/reset-password": ["Reset Admin Password | Surya Dev Prasad Kurmi", "Reset access to the Surya Dev Prasad Kurmi portfolio admin account."],
+  "/admin/dashboard": ["Dashboard | Portfolio Admin", "Manage portfolio content and review site activity."],
+  "/admin/profile": ["Profile | Portfolio Admin", "Manage portfolio profile information."],
+  "/admin/projects": ["Projects | Portfolio Admin", "Manage portfolio projects."],
+  "/admin/skills": ["Skills | Portfolio Admin", "Manage portfolio skills."],
+  "/admin/education": ["Education | Portfolio Admin", "Manage portfolio education records."],
+  "/admin/experience": ["Experience | Portfolio Admin", "Manage portfolio experience records."],
+  "/admin/services": ["Services | Portfolio Admin", "Manage portfolio services."],
+  "/admin/social-links": ["Social Links | Portfolio Admin", "Manage portfolio social links."],
+  "/admin/messages": ["Messages | Portfolio Admin", "Review messages submitted through the portfolio."],
+  "/admin/settings": ["Settings | Portfolio Admin", "Manage portfolio site settings."],
+  "/admin/account": ["Account Settings | Portfolio Admin", "Manage the portfolio administrator account."],
+  "/admin/library": ["File Library | Portfolio Admin", "Manage files published in the portfolio resource library."],
 };
 
 function setMeta(selector, content) {
@@ -27,7 +42,8 @@ export default function Seo() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const [title, description] = pageMeta[pathname] || ["Page not found | Surya Dev Prasad Kurmi", "The requested portfolio page could not be found."];
+    const pagePath = pathname.replace(/\/+$/, "").toLowerCase() || "/";
+    const [title, description] = pageMeta[pagePath] || ["Page not found | Surya Dev Prasad Kurmi", "The requested portfolio page could not be found."];
     document.title = title;
     setMeta('meta[name="description"]', description);
     setMeta('meta[property="og:title"]', title);
