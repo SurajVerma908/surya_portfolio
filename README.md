@@ -57,7 +57,7 @@ Add these GitHub repository secrets:
 - `FTP_SERVER`: the cPanel FTP hostname.
 - `FTP_USERNAME` and `FTP_PASSWORD`: an FTP account whose home and permissions allow access to the app directory outside `public_html`.
 
-After setting these values, push to `main`. The workflow uploads the frontend and backend, then updates Passenger's restart marker so cPanel reloads the Node process. If `server/package.json` or `server/package-lock.json` changes, run `npm ci` in the cPanel app terminal after deployment; FTP cannot run installation commands. If cPanel restricts the FTP account to `public_html`, create or configure an FTP account that can access the app directory. Do not share FTP passwords in chat.
+After setting these values, start the first deployment from **GitHub → Actions → Deploy Portfolio Node App → Run workflow**, or push a commit to `main`. Each run uploads the frontend and backend, then updates Passenger's restart marker so cPanel reloads the Node process. If `server/package.json` or `server/package-lock.json` changes, run `npm ci` in the cPanel app terminal after deployment; FTP cannot run installation commands. If cPanel restricts the FTP account to `public_html`, create or configure an FTP account that can access the app directory. Do not share FTP passwords in chat.
 
 ## Build locally
 
