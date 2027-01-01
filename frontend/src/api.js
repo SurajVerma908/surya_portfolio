@@ -1,6 +1,9 @@
 import axios from "axios";
 
-export const API_ORIGIN = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/$/, "");
+const runtimeApiUrl = window.PORTFOLIO_CONFIG?.apiUrl;
+const defaultApiUrl = import.meta.env.PROD ? window.location.origin : "http://localhost:5000";
+
+export const API_ORIGIN = (runtimeApiUrl || import.meta.env.VITE_API_URL || defaultApiUrl).replace(/\/$/, "");
 
 const api = axios.create({
   baseURL: `${API_ORIGIN}/api`,

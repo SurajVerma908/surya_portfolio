@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 
 const publicRoutes = [
   '/', '/about', '/skills', '/education', '/experience',
-  '/projects', '/services', '/contact',
+  '/projects', '/library', '/services', '/contact',
 ]
 
 export default defineConfig(({ mode }) => {

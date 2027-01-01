@@ -46,6 +46,8 @@ const pageContent = {
   },
 };
 
+const emptyEntries = [];
+
 function mediaUrl(file) {
   if (!file) return "";
   if (/^https?:\/\//i.test(file)) return file;
@@ -146,7 +148,7 @@ function PortfolioPage({ section }) {
     return () => { active = false; };
   }, []);
 
-  const entries = portfolio[content.key] || [];
+  const entries = portfolio[content.key] || emptyEntries;
   const groupedSkills = useMemo(() => entries.reduce((groups, skill) => {
     const group = skill.category || "General";
     (groups[group] ||= []).push(skill);

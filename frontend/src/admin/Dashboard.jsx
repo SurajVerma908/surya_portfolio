@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api";
 
 function Dashboard() {
   const navigate = useNavigate();
 
-  const [admin, setAdmin] = useState(null);
+  const [admin] = useState(() => {
+    const savedAdmin = localStorage.getItem("admin");
+    return savedAdmin ? JSON.parse(savedAdmin) : null;
+  });
 
   const [stats, setStats] = useState({
     projects: 0,
@@ -45,19 +48,13 @@ function Dashboard() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isMobile, sidebarOpen]);
 
-  useEffect(() => {
-    const savedAdmin = localStorage.getItem("admin");
+  const logout = useCallback(() => {
+    localStorage.removeItem("adminToken");
+    localStorage.removeItem("admin");
+    navigate("/admin/login");
+  }, [navigate]);
 
-    if (savedAdmin) {
-      setAdmin(JSON.parse(savedAdmin));
-    }
-
-    loadStats();
-    const poll = window.setInterval(loadStats, 15000);
-    return () => window.clearInterval(poll);
-  }, []);
-
-  const loadStats = async () => {
+  const loadStats = useCallback(async () => {
     try {
       const response = await api.get("/dashboard/stats");
 
@@ -79,14 +76,13 @@ function Dashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [logout]);
 
-  const logout = () => {
-    localStorage.removeItem("adminToken");
-    localStorage.removeItem("admin");
-
-    navigate("/admin/login");
-  };
+  useEffect(() => {
+    loadStats();
+    const poll = window.setInterval(loadStats, 15000);
+    return () => window.clearInterval(poll);
+  }, [loadStats]);
 
   return (
     <div className={`dashboard-layout ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`}>
@@ -132,6 +128,10 @@ function Dashboard() {
 
           <button onClick={() => navigate("/admin/experience")}>
             💻 Experience
+          </button>
+
+          <button onClick={() => navigate("/admin/library")}>
+            📚 File Library
           </button>
 
           <button onClick={() => navigate("/admin/services")}>
@@ -343,6 +343,11 @@ function Dashboard() {
                   </small>
                 </button>
 
+                <button onClick={() => navigate("/admin/library")}>
+                  <span>📚</span>
+                  <strong>Manage file library</strong>
+                  <small>Upload notes, documents, and photos for visitors</small>
+                </button>
 
                 <button
                   onClick={() =>

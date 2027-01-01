@@ -14,3 +14,5 @@ server/src/database/*.db-wal
 server/uploads/**
 !server/uploads/.gitkeep
 frontend/dist.zip
+cpanel-frontend-upload.zip
+cpanel-backend-upload.zip

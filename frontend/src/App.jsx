@@ -27,6 +27,8 @@ const CollectionManager = lazy(() => import("./admin/CollectionManager"));
 const MessagesManager = lazy(() => import("./admin/MessagesManager"));
 const SettingsManager = lazy(() => import("./admin/SettingsManager"));
 const AccountSettings = lazy(() => import("./admin/AccountSettings"));
+const LibraryManager = lazy(() => import("./admin/LibraryManager"));
+const LibraryPage = lazy(() => import("./pages/LibraryPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 class RouteErrorBoundary extends Component {
@@ -62,6 +64,7 @@ function AnimatedRoutes() {
         {/* Public Portfolio */}
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/library" element={<LibraryPage />} />
         
         {/* Admin */}
         <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
@@ -113,6 +116,7 @@ function AnimatedRoutes() {
         <Route path="/admin/messages" element={<ProtectedRoute><MessagesManager /></ProtectedRoute>} />
         <Route path="/admin/settings" element={<ProtectedRoute><SettingsManager /></ProtectedRoute>} />
         <Route path="/admin/account" element={<ProtectedRoute><AccountSettings /></ProtectedRoute>} />
+        <Route path="/admin/library" element={<ProtectedRoute><LibraryManager /></ProtectedRoute>} />
 
         {/* Public portfolio sections */}
         <Route path="/skills" element={<PortfolioPage section="skills" />} />

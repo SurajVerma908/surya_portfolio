@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api, { API_ORIGIN } from "../api";
 import "./CollectionManager.css";
@@ -28,7 +28,7 @@ export default function SettingsManager() {
   const [notice, setNotice] = useState({ type: "", text: "" });
   const [seoCheck, setSeoCheck] = useState(null);
 
-  async function load() {
+  const load = useCallback(async () => {
     try {
       const response = await api.get("/settings");
       const data = response.data?.settings || {};
@@ -39,9 +39,9 @@ export default function SettingsManager() {
     } catch (error) {
       setNotice({ type: "error", text: error.response?.data?.message || "Could not load settings." });
     }
-  }
+  }, []);
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [load]);
 
   async function saveName(event) {
     event.preventDefault();

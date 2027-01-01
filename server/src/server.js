@@ -13,6 +13,7 @@ const analyticsRoutes = require("./routes/analytics");
 const skillsRoutes = require("./routes/skills");
 const portfolioRoutes = require("./routes/portfolio");
 const settingsRoutes = require("./routes/settings");
+const libraryRoutes = require("./routes/library");
 const { createCollectionRouter } = require("./routes/collections");
 const rateLimit = require("./middleware/rateLimit");
 
@@ -137,6 +138,7 @@ app.use("/api/skills", skillsRoutes);
 app.use("/api/portfolio", portfolioRoutes);
 
 app.use("/api/settings", settingsRoutes);
+app.use("/api/library", libraryRoutes);
 app.use("/api/education", createCollectionRouter("education"));
 app.use("/api/experience", createCollectionRouter("experience"));
 app.use("/api/services", createCollectionRouter("services"));

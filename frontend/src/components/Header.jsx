@@ -31,6 +31,7 @@ function Header() {
     { name: "Education", path: "/education" },
     { name: "Experience", path: "/experience" },
     { name: "Projects", path: "/projects" },
+    { name: "Library", path: "/library" },
     { name: "Services", path: "/services" },
     { name: "Contact", path: "/contact" },
   ];

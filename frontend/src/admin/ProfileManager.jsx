@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api, { API_ORIGIN } from "../api";
 import "./ProfileManager.css";
@@ -56,9 +56,6 @@ function ProfileManager() {
   /* =========================================
      PROFILE
   ========================================= */
-
-  const [profile, setProfile] =
-    useState(null);
 
   const [form, setForm] =
     useState(defaultForm);
@@ -125,23 +122,18 @@ function ProfileManager() {
     useState("");
 
 
-  /* =========================================
-     INITIAL LOAD
-  ========================================= */
-
-  useEffect(() => {
-
-    loadProfile();
-    loadSettings();
-
-  }, []);
+  const logout = useCallback(() => {
+    localStorage.removeItem("adminToken");
+    localStorage.removeItem("admin");
+    navigate("/admin/login");
+  }, [navigate]);
 
 
   /* =========================================
      LOAD PROFILE
   ========================================= */
 
-  const loadProfile = async () => {
+  const loadProfile = useCallback(async () => {
 
     try {
 
@@ -160,9 +152,6 @@ function ProfileManager() {
 
 
       if (data) {
-
-        setProfile(data);
-
 
         setForm({
 
@@ -264,14 +253,14 @@ function ProfileManager() {
 
     }
 
-  };
+  }, [logout]);
 
 
   /* =========================================
      LOAD SETTINGS
   ========================================= */
 
-  const loadSettings = async () => {
+  const loadSettings = useCallback(async () => {
 
     try {
 
@@ -346,7 +335,16 @@ function ProfileManager() {
 
     }
 
-  };
+  }, []);
+
+  /* =========================================
+     INITIAL LOAD
+  ========================================= */
+
+  useEffect(() => {
+    loadProfile();
+    loadSettings();
+  }, [loadProfile, loadSettings]);
 
 
   /* =========================================
@@ -997,27 +995,6 @@ function ProfileManager() {
       setSaving(false);
 
     }
-
-  };
-
-
-  /* =========================================
-     LOGOUT
-  ========================================= */
-
-  const logout = () => {
-
-    localStorage.removeItem(
-      "adminToken"
-    );
-
-    localStorage.removeItem(
-      "admin"
-    );
-
-    navigate(
-      "/admin/login"
-    );
 
   };
 

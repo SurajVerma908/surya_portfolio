@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api";
 import "./CollectionManager.css";
@@ -55,7 +55,7 @@ export default function CollectionManager({ collection }) {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState({ type: "", text: "" });
 
-  async function loadItems() {
+  const loadItems = useCallback(async () => {
     setLoading(true);
     try {
       const response = await api.get(`/${collection}`);
@@ -66,9 +66,9 @@ export default function CollectionManager({ collection }) {
     } finally {
       setLoading(false);
     }
-  }
+  }, [collection, config.title]);
 
-  useEffect(() => { loadItems(); }, [collection]);
+  useEffect(() => { loadItems(); }, [loadItems]);
 
   function resetForm() {
     setEditingId(null);

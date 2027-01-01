@@ -11,6 +11,8 @@ import "./ShowcaseHome.css";
 import "./AlternativeHomes.css";
 import "../BrandTheme.css";
 
+const emptySkills = [];
+
 function mediaUrl(file) {
   if (!file) return "";
   if (/^https?:\/\//i.test(file)) return file;
@@ -34,7 +36,7 @@ function SectionHeading({ eyebrow, title, description, link, linkLabel }) {
 function CinematicHome({ portfolio, heroVideo, heroSlides }) {
   const profile = portfolio.profile || {};
   const projects = portfolio.projects || [];
-  const skills = portfolio.skills || [];
+  const skills = portfolio.skills || emptySkills;
   const name = profile.name || "Surya Dev Prasad Kurmi";
   const bio = (profile.bio || "").split(/\n\s*\n/)[0];
   const fallbackSlides = [
@@ -108,7 +110,7 @@ function CinematicHome({ portfolio, heroVideo, heroSlides }) {
 function ShowcaseHome({ portfolio, heroVideo }) {
   const profile = portfolio.profile || {};
   const projects = portfolio.projects || [];
-  const skills = portfolio.skills || [];
+  const skills = portfolio.skills || emptySkills;
   const name = profile.name || "Surya Dev Prasad Kurmi";
   const bio = (profile.bio || "I teach technology and build useful digital experiences.").split(/\n\s*\n/)[0];
 
@@ -153,7 +155,7 @@ function ShowcaseHome({ portfolio, heroVideo }) {
 function MinimalHome({ portfolio }) {
   const profile = portfolio.profile || {};
   const projects = portfolio.projects || [];
-  const skills = portfolio.skills || [];
+  const skills = portfolio.skills || emptySkills;
   const name = profile.name || "Surya Dev Prasad Kurmi";
   const bio = (profile.bio || "I teach technology and build useful digital experiences.").split(/\n\s*\n/)[0];
   return <div className="minimal-home">

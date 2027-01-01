@@ -6,6 +6,7 @@ on:
 
 jobs:
   build-and-deploy:
+    if: ${{ vars.VITE_API_URL != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -22,6 +23,17 @@ jobs:
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://www.jayabageshwarischool.site' }}
           VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: |
+          if [ -z "$VITE_API_URL" ]; then
+            echo "::error::Set the VITE_API_URL repository variable to the public cPanel Node.js app URL before deploying."
+            exit 1
+          fi
+          case "$VITE_API_URL" in
+            https://*) ;;
+            *)
+              echo "::error::VITE_API_URL must use HTTPS."
+              exit 1
+              ;;
+          esac
           npm ci
           npm run build
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api";
 import "./CollectionManager.css";
@@ -32,7 +32,7 @@ export default function MessagesManager() {
   const [replySendingId, setReplySendingId] = useState(null);
   const [replyFeedback, setReplyFeedback] = useState({});
 
-  async function loadMessages({ silent = false } = {}) {
+  const loadMessages = useCallback(async ({ silent = false } = {}) => {
     if (!silent) setLoading(true);
     try {
       const response = await api.get("/messages");
@@ -55,13 +55,13 @@ export default function MessagesManager() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [navigate]);
 
   useEffect(() => {
     loadMessages();
     const refresh = window.setInterval(() => loadMessages({ silent: true }), 15000);
     return () => window.clearInterval(refresh);
-  }, []);
+  }, [loadMessages]);
 
   async function markRead(message) {
     const clickedAt = new Date().toISOString();
