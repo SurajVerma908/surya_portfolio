@@ -61,14 +61,14 @@ if [[ ! -d "$SOURCE_ROOT/frontend/node_modules" ]] ||
   [[ ! -f "$STATE_ROOT/frontend-dependencies" ]] ||
   [[ "$(<"$STATE_ROOT/frontend-dependencies")" != "$frontend_fingerprint" ]]; then
   (cd "$SOURCE_ROOT/frontend" && "$npm_cli" ci --include=dev --no-audit --no-fund)
-  printf '%s\n' "$frontend_fingerprint" > "$STATE_ROOT/frontend-dependencies.tmp"
-  mv "$STATE_ROOT/frontend-dependencies.tmp" "$STATE_ROOT/frontend-dependencies"
 fi
 
 if [[ ! -x "$SOURCE_ROOT/frontend/node_modules/.bin/vite" ]]; then
   printf 'Frontend dependencies installed without Vite; refusing to deploy an incomplete build.\n' >&2
   exit 1
 fi
+printf '%s\n' "$frontend_fingerprint" > "$STATE_ROOT/frontend-dependencies.tmp"
+mv "$STATE_ROOT/frontend-dependencies.tmp" "$STATE_ROOT/frontend-dependencies"
 
 (cd "$SOURCE_ROOT/frontend" &&
   RAYON_NUM_THREADS=1 VITE_SITE_URL=https://www.jayabageshwarischool.site ./node_modules/.bin/vite build)
