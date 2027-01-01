@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const fs = require("fs");
 const path = require("path");
 
 const authRoutes = require("./routes/auth");
@@ -158,6 +159,30 @@ app.use("/api", (req, res) => {
     path: req.originalUrl,
   });
 });
+
+/* =====================================================
+   FRONTEND
+===================================================== */
+
+const frontendDist = path.resolve(__dirname, "../../frontend/dist");
+const frontendIndex = path.join(frontendDist, "index.html");
+
+if (fs.existsSync(frontendIndex)) {
+  app.use(express.static(frontendDist, { dotfiles: "deny" }));
+  app.get("/{*path}", (req, res, next) => {
+    if (!req.accepts("html")) {
+      return next();
+    }
+
+    return res.sendFile(frontendIndex, (error) => {
+      if (error) {
+        next(error);
+      }
+    });
+  });
+} else {
+  console.warn(`Frontend build not found at ${frontendDist}; serving API only.`);
+}
 
 /* =====================================================
    GLOBAL ERROR HANDLER

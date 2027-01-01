@@ -17,26 +17,22 @@ Requirements: Node.js 22.13 or newer and npm.
 
 The frontend is served at the Vite URL shown in the terminal. The API health endpoint is `http://localhost:5000/api/health`.
 
-## Deploy to cPanel
+## Deploy to cPanel outside `public_html`
 
-The frontend is a static site. The deployment archives `cpanel-frontend-upload.zip` and `cpanel-backend-upload.zip` are generated in the repository root when packaging. Extract the **contents** of the frontend archive to the domain's document root (`public_html`); it includes the Apache `.htaccess` fallback for React routes.
+The Node.js application serves both the React frontend and the API. Keep the app files in a folder outside `public_html`, for example `/home/CPANEL_USER/suryaportfolioweb/`, with this structure:
 
-After creating the cPanel Node.js application, open `api-config.js` in the frontend files and set `apiUrl` to the exact HTTPS Application URL shown in cPanel (for example, `https://api.example.com`). The API URL is runtime-configurable, so this manual upload does not need a rebuild. Do not include `/api` at the end; the frontend adds that prefix.
+```text
+suryaportfolioweb/
+  frontend/dist/       # built website
+  server/              # Node.js API application
+    package.json
+    package-lock.json
+    src/server.js
+```
 
-Set these GitHub repository variables before using the FTP workflow:
+Create a cPanel Node.js application using Node.js 22.13 or newer, application root `suryaportfolioweb/server`, and startup file `src/server.js`. Configure its Application URL to serve the domain at its root (`https://www.jayabageshwarischool.site/`). The React files are served by Express from the sibling `frontend/dist/` directory; no frontend files need to be placed in `public_html`.
 
-- `VITE_SITE_URL`: `https://www.jayabageshwarischool.site` (also the workflow default).
-- `VITE_API_URL`: the public HTTPS Application URL where the API is reachable, such as `https://api.example.com` (do not append `/api`).
-- `FTP_SERVER_DIR`: the cPanel destination directory, such as `/public_html/`.
-
-Add these GitHub repository secrets:
-
-- `FTP_SERVER`: the cPanel FTP hostname.
-- `FTP_USERNAME` and `FTP_PASSWORD`: an FTP account limited to the site directory.
-
-Set `VITE_API_URL` before pushing to `main`; the automatic deployment workflow is skipped until this value is configured and rejects non-HTTPS URLs. Push to `main` to build and upload the frontend with GitHub Actions. The FTP workflow only deploys the frontend; it does not install or run the API.
-
-For the admin features and contact form, create a cPanel Node.js application with application root `suryaportfolioweb/server`, Node.js 22.13 or newer, and startup file `src/server.js`. Upload the backend archive contents to that application root, then run:
+To prepare the files locally, run `npm run build` from the repository root. Upload the `frontend/dist/` folder and the backend source (`server/src/`, `server/package.json`, and `server/package-lock.json`) so they have the structure above. Alternatively, use GitHub Actions after configuring its FTP settings below. In cPanel's Node.js application terminal, run:
 
 ```sh
 source /home/CPANEL_USER/nodevenv/suryaportfolioweb/server/22/bin/activate
@@ -44,9 +40,24 @@ cd /home/CPANEL_USER/suryaportfolioweb/server
 npm ci
 ```
 
-Configure `JWT_SECRET`, `CLIENT_URL`, `GMAIL_USER`, and `GMAIL_APP_PASSWORD` in the cPanel application settings. Set `CLIENT_URL` to `https://www.jayabageshwarischool.site`. Ensure the application can write to `src/database/` and `uploads/`; these directories hold the live SQLite database and uploaded media. Set `VITE_API_URL` (for GitHub Actions) or `apiUrl` in the uploaded `api-config.js` (for manual uploads) to the public Application URL shown by cPanel.
+Configure `JWT_SECRET`, `CLIENT_URL`, `GMAIL_USER`, and `GMAIL_APP_PASSWORD` in the cPanel application settings. Set `CLIENT_URL` to `https://www.jayabageshwarischool.site`. Ensure the application can write to `src/database/` and `uploads/`; these directories hold the live SQLite database and uploaded media.
 
-On first launch, create the administrator through the app's setup flow. Keep `.env` files, the live database, and uploaded files out of Git. Back up the database and uploads from cPanel separately.
+The frontend calls `/api` on its own origin, so you do not need to set a separate API URL. On first launch, create the administrator through the app's setup flow. Keep `.env` files, the live database, and uploaded files out of Git. Back up the database and uploads from cPanel separately.
+
+### Optional GitHub FTP deployment
+
+The workflow builds the frontend and uploads the app files to the FTP destination. Set these GitHub repository variables:
+
+- `ENABLE_CPANEL_FTP_DEPLOY`: set to `true` only after the cPanel Node app and FTP destination are ready. This prevents pushes from uploading to an old or incorrect folder.
+- `FTP_SERVER_DIR`: the app's parent directory relative to the FTP account home, for example `/suryaportfolioweb/` when the FTP account home is `/home/CPANEL_USER/`. This must be outside `public_html` and writable by the FTP account.
+- `VITE_SITE_URL`: `https://www.jayabageshwarischool.site` (optional; this is the workflow default).
+
+Add these GitHub repository secrets:
+
+- `FTP_SERVER`: the cPanel FTP hostname.
+- `FTP_USERNAME` and `FTP_PASSWORD`: an FTP account whose home and permissions allow access to the app directory outside `public_html`.
+
+After setting these values, push to `main`. If cPanel restricts the FTP account to `public_html`, create or configure an FTP account that can access the app directory. Do not share FTP passwords in chat.
 
 ## Build locally
 

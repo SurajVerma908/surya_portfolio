@@ -1,4 +1,4 @@
-﻿name: Deploy Portfolio Frontend
+﻿name: Deploy Portfolio Node App
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
 
 jobs:
   build-and-deploy:
-    if: ${{ vars.VITE_API_URL != '' }}
+    if: ${{ vars.ENABLE_CPANEL_FTP_DEPLOY == 'true' && vars.FTP_SERVER_DIR != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -21,23 +21,18 @@ jobs:
         working-directory: frontend
         env:
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://www.jayabageshwarischool.site' }}
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: |
-          if [ -z "$VITE_API_URL" ]; then
-            echo "::error::Set the VITE_API_URL repository variable to the public cPanel Node.js app URL before deploying."
-            exit 1
-          fi
-          case "$VITE_API_URL" in
-            https://*) ;;
-            *)
-              echo "::error::VITE_API_URL must use HTTPS."
-              exit 1
-              ;;
-          esac
           npm ci
           npm run build
 
-      - name: Deploy to cPanel via FTP
+      - name: Prepare Node app files
+        run: |
+          mkdir -p deploy/server deploy/frontend
+          cp server/package.json server/package-lock.json server/.env.example deploy/server/
+          cp -R server/src deploy/server/src
+          cp -R frontend/dist deploy/frontend/dist
+
+      - name: Deploy Node app files to cPanel via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -45,5 +40,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           port: 21
-          local-dir: ./frontend/dist/
+          local-dir: ./deploy/
           server-dir: ${{ vars.FTP_SERVER_DIR }}
