@@ -14,12 +14,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22.13
 
       - name: Build frontend
         working-directory: frontend
         env:
-          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://www.jayabageshwarischool.site' }}
           VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: |
           npm ci

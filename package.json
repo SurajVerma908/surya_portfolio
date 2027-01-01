@@ -1,12 +1,12 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "description": "",
+  "description": "React portfolio website with an Express API",
   "main": "index.js",
   "scripts": {
     "build": "npm --prefix frontend run build",
     "dev": "npm --prefix frontend run dev",
-    "start:backend": "npm --prefix backend start"
+    "start:backend": "npm --prefix server start"
   },
   "keywords": [],
   "author": "",
