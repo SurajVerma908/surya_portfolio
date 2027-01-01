@@ -49,7 +49,7 @@ The frontend calls `/api` on its own origin, so you do not need to set a separat
 The workflow builds the frontend and uploads the app files to the FTP destination. Set these GitHub repository variables:
 
 - `ENABLE_CPANEL_FTP_DEPLOY`: set to `true` only after the cPanel Node app and FTP destination are ready. This prevents pushes from uploading to an old or incorrect folder.
-- `FTP_SERVER_DIR`: the app's parent directory relative to the FTP account home, for example `/suryaportfolioweb/` when the FTP account home is `/home/CPANEL_USER/`. This must be outside `public_html` and writable by the FTP account.
+- `FTP_SERVER_DIR`: the app's parent directory relative to the FTP account home, for example `/suryaportfolioweb` (no trailing slash) when the FTP account home is `/home/CPANEL_USER/`. This must be outside `public_html` and writable by the FTP account.
 - `VITE_SITE_URL`: `https://www.jayabageshwarischool.site` (optional; this is the workflow default).
 
 Add these GitHub repository secrets:
@@ -57,7 +57,7 @@ Add these GitHub repository secrets:
 - `FTP_SERVER`: the cPanel FTP hostname.
 - `FTP_USERNAME` and `FTP_PASSWORD`: an FTP account whose home and permissions allow access to the app directory outside `public_html`.
 
-After setting these values, push to `main`. If cPanel restricts the FTP account to `public_html`, create or configure an FTP account that can access the app directory. Do not share FTP passwords in chat.
+After setting these values, push to `main`. The workflow uploads the frontend and backend, then updates Passenger's restart marker so cPanel reloads the Node process. If `server/package.json` or `server/package-lock.json` changes, run `npm ci` in the cPanel app terminal after deployment; FTP cannot run installation commands. If cPanel restricts the FTP account to `public_html`, create or configure an FTP account that can access the app directory. Do not share FTP passwords in chat.
 
 ## Build locally
 

@@ -27,10 +27,12 @@ jobs:
 
       - name: Prepare Node app files
         run: |
-          mkdir -p deploy/server deploy/frontend
+          mkdir -p deploy/server/tmp deploy/frontend deploy-restart
           cp server/package.json server/package-lock.json server/.env.example deploy/server/
           cp -R server/src deploy/server/src
           cp -R frontend/dist deploy/frontend/dist
+          printf '%s\n' "Deployment $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT" > deploy/server/tmp/restart-placeholder.txt
+          printf '%s\n' "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > deploy-restart/restart.txt
 
       - name: Deploy Node app files to cPanel via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -41,4 +43,16 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: ./deploy/
-          server-dir: ${{ vars.FTP_SERVER_DIR }}
+          server-dir: ${{ vars.FTP_SERVER_DIR }}/
+
+      - name: Restart cPanel Node app
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./deploy-restart/
+          server-dir: ${{ vars.FTP_SERVER_DIR }}/server/tmp/
+          state-name: .ftp-deploy-restart-state.json
