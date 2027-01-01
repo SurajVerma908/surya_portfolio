@@ -46,8 +46,10 @@ fi
 set +u
 source "$NODE_ENV_ACTIVATE"
 set -u
-if ! command -v npm >/dev/null 2>&1; then
-  printf 'npm was not found after activating the cPanel Node environment.\n' >&2
+node_bin=$(readlink -f "$(command -v node)")
+npm_cli="$(dirname "$node_bin")/npm"
+if [[ ! -x "$npm_cli" ]]; then
+  printf 'npm CLI was not found beside the active Node binary: %s\n' "$npm_cli" >&2
   exit 1
 fi
 
@@ -58,13 +60,18 @@ frontend_fingerprint=$(
 if [[ ! -d "$SOURCE_ROOT/frontend/node_modules" ]] ||
   [[ ! -f "$STATE_ROOT/frontend-dependencies" ]] ||
   [[ "$(<"$STATE_ROOT/frontend-dependencies")" != "$frontend_fingerprint" ]]; then
-  (cd "$SOURCE_ROOT/frontend" && npm ci --include=dev --no-audit --no-fund)
+  (cd "$SOURCE_ROOT/frontend" && "$npm_cli" ci --include=dev --no-audit --no-fund)
   printf '%s\n' "$frontend_fingerprint" > "$STATE_ROOT/frontend-dependencies.tmp"
   mv "$STATE_ROOT/frontend-dependencies.tmp" "$STATE_ROOT/frontend-dependencies"
 fi
 
+if [[ ! -x "$SOURCE_ROOT/frontend/node_modules/.bin/vite" ]]; then
+  printf 'Frontend dependencies installed without Vite; refusing to deploy an incomplete build.\n' >&2
+  exit 1
+fi
+
 (cd "$SOURCE_ROOT/frontend" &&
-  VITE_SITE_URL=https://www.jayabageshwarischool.site npm run build)
+  VITE_SITE_URL=https://www.jayabageshwarischool.site "$npm_cli" run build)
 if [[ ! -s "$SOURCE_ROOT/frontend/dist/index.html" ]]; then
   printf 'Frontend build did not produce frontend/dist/index.html.\n' >&2
   exit 1
