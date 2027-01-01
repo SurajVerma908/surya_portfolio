@@ -32,7 +32,7 @@ suryaportfolioweb/
 
 Create a cPanel Node.js application using Node.js 22.13 or newer, application root `suryaportfolioweb/server`, and startup file `src/server.js`. Configure its Application URL to serve the domain at its root (`https://www.jayabageshwarischool.site/`). The React files are served by Express from the sibling `frontend/dist/` directory; no frontend files need to be placed in `public_html`.
 
-To prepare the files locally, run `npm run build` from the repository root. Upload the `frontend/dist/` folder and the backend source (`server/src/`, `server/package.json`, and `server/package-lock.json`) so they have the structure above. Alternatively, use GitHub Actions after configuring its FTP settings below. In cPanel's Node.js application terminal, run:
+To prepare the files locally, run `npm run build` from the repository root. Upload the `frontend/dist/` folder and the backend source (`server/src/`, `server/package.json`, and `server/package-lock.json`) so they have the structure above. In cPanel's Node.js application terminal, run:
 
 ```sh
 source /home/CPANEL_USER/nodevenv/suryaportfolioweb/server/22/bin/activate
@@ -44,20 +44,26 @@ Configure `JWT_SECRET`, `CLIENT_URL`, `GMAIL_USER`, and `GMAIL_APP_PASSWORD` in 
 
 The frontend calls `/api` on its own origin, so you do not need to set a separate API URL. On first launch, create the administrator through the app's setup flow. Keep `.env` files, the live database, and uploaded files out of Git. Back up the database and uploads from cPanel separately.
 
-### Optional GitHub FTP deployment
+### Automatic cPanel deployment
 
-The workflow builds the frontend and uploads the app files to the FTP destination. Set these GitHub repository variables:
+After the one-time setup below, cPanel checks the public `main` branch every five minutes and deploys new commits automatically. No FTP credentials or GitHub secrets are needed. The checkout and deployment state are kept in hidden `.deploy-source/` and `.deploy-state/` folders under the app root. Deployment updates the built frontend and tracked backend source, then touches Passenger's restart marker. It never replaces `server/.env`, the SQLite database, or `server/uploads/`.
 
-- `ENABLE_CPANEL_FTP_DEPLOY`: set to `true` only after the cPanel Node app and FTP destination are ready. This prevents pushes from uploading to an old or incorrect folder.
-- `FTP_SERVER_DIR`: the app's parent directory relative to the FTP account home, for example `/suryaportfolioweb` (no trailing slash) when the FTP account home is `/home/CPANEL_USER/`. This must be outside `public_html` and writable by the FTP account.
-- `VITE_SITE_URL`: `https://www.jayabageshwarischool.site` (optional; this is the workflow default).
+In cPanel Terminal, run this once:
 
-Add these GitHub repository secrets:
+```sh
+APP=/home/CPANEL_USER/suryaportfolioweb
+mkdir -p "$APP/.deploy-state"
+git clone --single-branch --branch main https://github.com/SurajVerma908/surya_portfolio.git "$APP/.deploy-source"
+/bin/bash "$APP/.deploy-source/scripts/cpanel-auto-deploy.sh"
+```
 
-- `FTP_SERVER`: the cPanel FTP hostname.
-- `FTP_USERNAME` and `FTP_PASSWORD`: an FTP account whose home and permissions allow access to the app directory outside `public_html`.
+Replace `CPANEL_USER` with the cPanel account name. If the first deployment succeeds, add this cron job to check for later commits every five minutes:
 
-After setting these values, start the first deployment from **GitHub → Actions → Deploy Portfolio Node App → Run workflow**, or push a commit to `main`. Each run uploads the frontend and backend, then updates Passenger's restart marker so cPanel reloads the Node process. If `server/package.json` or `server/package-lock.json` changes, run `npm ci` in the cPanel app terminal after deployment; FTP cannot run installation commands. If cPanel restricts the FTP account to `public_html`, create or configure an FTP account that can access the app directory. Do not share FTP passwords in chat.
+```cron
+*/5 * * * * /bin/bash /home/CPANEL_USER/suryaportfolioweb/.deploy-source/scripts/cpanel-auto-deploy.sh >> /home/CPANEL_USER/suryaportfolioweb/server/deploy-auto.log 2>&1
+```
+
+Add it in **cPanel → Cron Jobs** (replace `CPANEL_USER`). The script uses a lock to prevent overlapping deployments. If a server dependency manifest changes, it stops and logs a message rather than modifying production dependencies or risking the running app; update dependencies in the cPanel Node.js environment before deploying that commit. GitHub Actions separately builds the frontend on pushes and pull requests to `main`.
 
 ## Build locally
 
